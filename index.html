@@ -3,144 +3,240 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SA-MP Hub & IA</title>
+  <title>SA-MP Hub • Servidores & IA</title>
   <style>
     :root {
-      --bg: #111318;
-      --panel: #1a1e26;
-      --panel-alt: #232834;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
+      --bg-dark: #090b10;
+      --panel: rgba(18, 22, 31, 0.88);
+      --panel-2: rgba(28, 34, 46, 0.92);
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --gold-dark: #b45309;
+      --green: #22c55e;
+      --red: #ef4444;
       --text: #f3f4f6;
       --muted: #9ca3af;
-      --online: #22c55e;
-      --offline: #ef4444;
-      --border: #2e3440;
+      --border: rgba(245, 158, 11, 0.22);
+      --border-soft: rgba(255, 255, 255, 0.08);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
       color: var(--text);
-      padding: 12px;
-      line-height: 1.4;
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      /* Fundo estilo Los Santos / SA-MP noturno com luzes âmbar e azul neon */
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.16), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.14), transparent 35%),
+        radial-gradient(circle at 50% 95%, rgba(217, 119, 6, 0.14), transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+      padding: 14px;
     }
 
-    .container {
-      max-width: 780px;
+    .app {
+      max-width: 820px;
       margin: 0 auto;
     }
 
-    header {
+    /* Topo estilo Launcher SA-MP */
+    .header {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      border-radius: 10px;
+      border-top: 4px solid var(--gold);
+      border-radius: 12px;
       padding: 16px;
       margin-bottom: 12px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
-    header h1 {
-      font-size: 1.35rem;
-      color: var(--accent);
-      letter-spacing: 0.5px;
+    .brand h1 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
     }
 
-    header p {
-      font-size: 0.88rem;
+    .brand p {
+      font-size: 0.84rem;
       color: var(--muted);
+      margin-top: 2px;
     }
 
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    /* Abas */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 12px;
     }
 
     .tab-btn {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
       background: var(--panel);
       color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 11px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
       cursor: pointer;
+      transition: 0.2s;
     }
 
     .tab-btn.active {
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
       color: #111;
-      border-color: var(--accent);
+      border-color: var(--gold-light);
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3);
     }
 
-    .panel {
+    /* Painéis */
+    .box {
       display: none;
       background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
       padding: 14px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
 
-    .panel.active {
+    .box.active {
       display: block;
     }
 
-    /* Aba Servidores */
-    .server-toolbar {
-      display: flex;
+    /* Controles */
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
       gap: 8px;
       margin-bottom: 12px;
-      flex-wrap: wrap;
     }
 
-    input, textarea, button, select {
+    @media (max-width: 520px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input, textarea, button {
       width: 100%;
-      padding: 10px;
+      padding: 11px 12px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel-alt);
+      border: 1px solid var(--border-soft);
+      background: var(--panel-2);
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+      outline: none;
     }
 
-    button.primary {
-      background: var(--accent);
+    input:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
       color: #111;
-      font-weight: 700;
+      font-weight: 800;
       border: none;
       cursor: pointer;
+      white-space: nowrap;
+      padding: 11px 18px;
     }
 
-    button.primary:hover {
-      background: var(--accent-hover);
+    .btn-gold:active {
+      transform: scale(0.98);
     }
 
+    .btn-gold:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Cards de estatísticas */
     .stats {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    .server-list {
+    .stat-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Lista de servidores */
+    .servers {
       display: flex;
       flex-direction: column;
       gap: 8px;
       max-height: 460px;
       overflow-y: auto;
+      padding-right: 4px;
     }
 
-    .server-card {
-      background: var(--panel-alt);
-      border: 1px solid var(--border);
+    .server {
+      background: var(--panel-2);
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--gold);
       border-radius: 8px;
-      padding: 12px;
+      padding: 11px 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -155,301 +251,386 @@
 
     .server-name {
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       color: #fff;
     }
 
-    .badge {
-      font-size: 0.78rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 700;
-      white-space: nowrap;
-      background: rgba(34, 197, 94, 0.16);
-      color: var(--online);
+    .players-pill {
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
       border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
     }
 
     .server-meta {
-      font-size: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.79rem;
       color: var(--muted);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      word-break: break-all;
     }
 
-    /* Aba IA */
-    .config-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 10px;
+    .copy-btn {
+      width: auto;
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold-light);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 6px;
+      cursor: pointer;
     }
 
-    .chat-box {
-      background: #101318;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+    /* Chat da IA */
+    .chat {
+      background: rgba(7, 9, 14, 0.92);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
       padding: 12px;
-      min-height: 240px;
-      max-height: 360px;
+      min-height: 290px;
+      max-height: 410px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       margin-bottom: 10px;
     }
 
-    .msg {
-      padding: 9px 11px;
-      border-radius: 8px;
-      font-size: 0.92rem;
+    .bubble {
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.91rem;
+      line-height: 1.45;
       white-space: pre-wrap;
-      max-width: 92%;
+      max-width: 90%;
+      word-wrap: break-word;
     }
 
-    .msg.user {
+    .bubble.user {
       align-self: flex-end;
-      background: #2563eb;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
       color: #fff;
+      border-bottom-right-radius: 2px;
     }
 
-    .msg.ia {
+    .bubble.ai {
       align-self: flex-start;
-      background: var(--panel-alt);
+      background: var(--panel-2);
       border: 1px solid var(--border);
       color: var(--text);
+      border-bottom-left-radius: 2px;
     }
 
-    .msg.sys {
+    .bubble.info {
       align-self: center;
       font-size: 0.8rem;
       color: var(--muted);
       text-align: center;
+      background: transparent;
     }
 
-    .chat-input-area {
+    .bubble.error {
+      align-self: flex-start;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .chat-actions {
       display: flex;
-      flex-direction: column;
       gap: 8px;
+      margin-top: 8px;
     }
 
-    .note {
-      font-size: 0.78rem;
+    .btn-ghost {
+      width: auto;
+      background: transparent;
+      border: 1px solid var(--border-soft);
       color: var(--muted);
-      margin-top: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 11px 14px;
+      cursor: pointer;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 12px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>SA-MP HUB &bull; SERVIDORES &amp; IA</h1>
-      <p>Painel estilo San Andreas Multiplayer com lista de servidores e assistente IA via ShareLLM.</p>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <h1>SA-MP Hub</h1>
+        <p>Servidores online reais &amp; Assistente IA especializado em SA-MP</p>
+      </div>
+      <div class="live-badge">
+        <span class="dot"></span>
+        <span>AO VIVO</span>
+      </div>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="servers">Servidores Online</button>
-      <button class="tab-btn" data-tab="ia">IA de SA-MP</button>
+      <button class="tab-btn active" data-target="sec-servers">Servidores Online</button>
+      <button class="tab-btn" data-target="sec-ai">IA SA-MP</button>
     </div>
 
     <!-- ABA SERVIDORES -->
-    <section id="tab-servers" class="panel active">
-      <div class="server-toolbar">
-        <input type="text" id="searchServer" placeholder="Buscar servidor por nome, IP ou gamemode..." />
-        <button class="primary" id="btnReloadServers">Atualizar lista</button>
+    <section id="sec-servers" class="box active">
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-value" id="statServers">0</div>
+          <div class="stat-label">Servidores</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statPlayers">0</div>
+          <div class="stat-label">Players Online</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statMax">0</div>
+          <div class="stat-label">Slots Totais</div>
+        </div>
       </div>
-      <div class="stats" id="serverStats">Carregando servidores...</div>
-      <div class="server-list" id="serverList"></div>
-      <p class="note">
-        Nota técnica: navegadores não fazem consulta UDP direta em IPs SA-MP. A lista acima consulta a API pública da comunidade <code>api.open.mp/servers</code>. Se ela estiver indisponível ou bloqueada por CORS, o painel avisa na tela.
-      </p>
+
+      <div class="controls">
+        <input type="text" id="filtro" placeholder="Buscar por nome, IP, gamemode ou idioma (ex: BR, RP)..." />
+        <button class="btn-gold" id="btnAtualizar">Atualizar</button>
+      </div>
+
+      <div class="servers" id="listaServers">
+        <div class="bubble info">Carregando servidores reais de api.open.mp...</div>
+      </div>
     </section>
 
     <!-- ABA IA -->
-    <section id="tab-ia" class="panel">
-      <div class="config-grid">
-        <input type="password" id="apiKey" placeholder="Cole sua API Key do ShareLLM (não é salva no GitHub)" />
-        <input type="text" id="endpoint" value="https://sharellm.net/v1/chat/completions" placeholder="Endpoint (ou URL do seu Cloudflare Worker)" />
-        <input type="text" id="modelo" value="gpt-4o-mini" placeholder="Nome exato do modelo no ShareLLM" />
+    <section id="sec-ai" class="box">
+      <div class="chat" id="chat">
+        <div class="bubble info">IA SA-MP pronta! Pergunte sobre Pawno, comandos, gamemodes, erros do cliente ou configuração de servidores.</div>
       </div>
 
-      <div class="chat-box" id="chatBox">
-        <div class="msg sys">Pergunte sobre SA-MP: scripts Pawno, erros do cliente, comandos, gamemodes ou servidores.</div>
+      <textarea id="msgInput" rows="2" placeholder="Digite sua pergunta sobre SA-MP..."></textarea>
+      <div class="chat-actions">
+        <button class="btn-gold" id="btnEnviar">Enviar pergunta</button>
+        <button class="btn-ghost" id="btnLimpar">Limpar</button>
       </div>
-
-      <div class="chat-input-area">
-        <textarea id="pergunta" rows="2" placeholder="Ex: Como criar um comando /ajuda em Pawno?"></textarea>
-        <button class="primary" id="btnEnviar">Enviar para a IA</button>
-      </div>
-
-      <p class="note">
-        Se usar um Cloudflare Worker como proxy (recomendado para não expor sua chave), troque o campo Endpoint pela URL do Worker e deixe a API Key em branco.
-      </p>
     </section>
+
+    <p class="footer-note">Dados reais via api.open.mp • IA conectada via Cloudflare Worker</p>
   </div>
 
   <script>
+    // URL do seu Cloudflare Worker
+    const WORKER_URL = "https://ia-desamp.cristianeprofessora-silva.workers.dev";
+
     // Troca de abas
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const panels = {
-      servers: document.getElementById("tab-servers"),
-      ia: document.getElementById("tab-ia")
+    const botoesAba = document.querySelectorAll(".tab-btn");
+    const secoes = {
+      "sec-servers": document.getElementById("sec-servers"),
+      "sec-ai": document.getElementById("sec-ai")
     };
 
-    tabBtns.forEach(btn => {
+    botoesAba.forEach(btn => {
       btn.addEventListener("click", () => {
-        tabBtns.forEach(b => b.classList.remove("active"));
+        botoesAba.forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        Object.values(panels).forEach(p => p.classList.remove("active"));
-        panels[btn.dataset.tab].classList.add("active");
+        Object.values(secoes).forEach(s => s.classList.remove("active"));
+        secoes[btn.dataset.target].classList.add("active");
       });
     });
 
-    // -----------------------------
-    // SERVIDORES SA-MP / OPEN.MP
-    // -----------------------------
-    const serverListEl = document.getElementById("serverList");
-    const serverStatsEl = document.getElementById("serverStats");
-    const searchInput = document.getElementById("searchServer");
-    const btnReload = document.getElementById("btnReloadServers");
-    let allServers = [];
+    // === SERVIDORES AO VIVO ===
+    const listaServers = document.getElementById("listaServers");
+    const filtroInput = document.getElementById("filtro");
+    const btnAtualizar = document.getElementById("btnAtualizar");
+    const statServers = document.getElementById("statServers");
+    const statPlayers = document.getElementById("statPlayers");
+    const statMax = document.getElementById("statMax");
 
-    function renderServers() {
-      const filtro = searchInput.value.trim().toLowerCase();
-      const filtrados = allServers.filter(s => {
-        const nome = (s.hn || "").toLowerCase();
-        const ip = (s.ip || "").toLowerCase();
-        const gm = (s.gm || "").toLowerCase();
-        return nome.includes(filtro) || ip.includes(filtro) || gm.includes(filtro);
-      });
+    let servidoresCache = [];
 
-      const totalPlayers = filtrados.reduce((acc, s) => acc + (Number(s.pc) || 0), 0);
-      serverStatsEl.textContent = `${filtrados.length} servidores encontrados • ${totalPlayers} jogadores online`;
-
-      serverListEl.innerHTML = "";
-      if (filtrados.length === 0) {
-        serverListEl.innerHTML = `<div class="msg sys">Nenhum servidor encontrado para esse filtro.</div>`;
-        return;
-      }
-
-      // Mostra até 80 resultados por vez para manter o celular rápido
-      filtrados.slice(0, 80).forEach(s => {
-        const card = document.createElement("div");
-        card.className = "server-card";
-        card.innerHTML = `
-          <div class="server-top">
-            <span class="server-name">${escapeHtml(s.hn || "Servidor sem nome")}</span>
-            <span class="badge">${s.pc ?? 0}/${s.pm ?? 0}</span>
-          </div>
-          <div class="server-meta">IP: ${escapeHtml(s.ip || "N/A")} | Modo: ${escapeHtml(s.gm || "N/A")} | Idioma: ${escapeHtml(s.la || "N/A")}</div>
-        `;
-        serverListEl.appendChild(card);
-      });
-    }
-
-    function escapeHtml(str) {
-      return String(str)
+    function esc(v) {
+      return String(v ?? "")
         .replaceAll("&", "&amp;")
         .replaceAll("<", "&lt;")
         .replaceAll(">", "&gt;")
         .replaceAll('"', "&quot;");
     }
 
-    async function loadServers() {
-      serverStatsEl.textContent = "Buscando servidores online...";
-      serverListEl.innerHTML = "";
-
-      try {
-        const res = await fetch("https://api.open.mp/servers");
-        if (!res.ok) throw new Error("Status " + res.status);
-        const data = await res.json();
-
-        // Ordena pelos servidores com mais jogadores online
-        allServers = Array.isArray(data)
-          ? data.sort((a, b) => (Number(b.pc) || 0) - (Number(a.pc) || 0))
-          : [];
-
-        renderServers();
-      } catch (erro) {
-        serverStatsEl.textContent = "Não foi possível carregar a lista ao vivo.";
-        serverListEl.innerHTML = `<div class="msg sys">Erro ao consultar api.open.mp (${escapeHtml(erro.message)}). Isso pode ocorrer por bloqueio de CORS no navegador ou instabilidade da API externa.</div>`;
-      }
+    function copiarIP(ip, btn) {
+      navigator.clipboard.writeText(ip).then(() => {
+        const original = btn.textContent;
+        btn.textContent = "Copiado!";
+        setTimeout(() => { btn.textContent = original; }, 1400);
+      });
     }
 
-    searchInput.addEventListener("input", renderServers);
-    btnReload.addEventListener("click", loadServers);
-    loadServers();
+    function pintarServidores() {
+      const q = filtroInput.value.trim().toLowerCase();
+      const filtrados = servidoresCache.filter(s =>
+        (s.hn || "").toLowerCase().includes(q) ||
+        (s.ip || "").toLowerCase().includes(q) ||
+        (s.gm || "").toLowerCase().includes(q) ||
+        (s.la || "").toLowerCase().includes(q)
+      );
 
-    // -----------------------------
-    // CHAT IA (SHARELLM / WORKER)
-    // -----------------------------
-    const chatBox = document.getElementById("chatBox");
-    const btnEnviar = document.getElementById("btnEnviar");
-    const inputPergunta = document.getElementById("pergunta");
+      const totalPlayers = filtrados.reduce((acc, s) => acc + (Number(s.pc) || 0), 0);
+      const totalSlots = filtrados.reduce((acc, s) => acc + (Number(s.pm) || 0), 0);
 
-    const historico = [
-      {
-        role: "system",
-        content: "Você é uma IA especialista em SA-MP (San Andreas Multiplayer) e open.mp. Responda em português de forma clara, direta e prática sobre servidores, comandos, scripts em Pawno, erros do cliente e configurações."
-      }
-    ];
+      statServers.textContent = filtrados.length.toLocaleString("pt-BR");
+      statPlayers.textContent = totalPlayers.toLocaleString("pt-BR");
+      statMax.textContent = totalSlots.toLocaleString("pt-BR");
 
-    function addMsg(texto, tipo) {
-      const div = document.createElement("div");
-      div.className = `msg ${tipo}`;
-      div.textContent = texto;
-      chatBox.appendChild(div);
-      chatBox.scrollTop = chatBox.scrollHeight;
-    }
-
-    btnEnviar.addEventListener("click", async () => {
-      const apiKey = document.getElementById("apiKey").value.trim();
-      const endpoint = document.getElementById("endpoint").value.trim();
-      const modelo = document.getElementById("modelo").value.trim();
-      const pergunta = inputPergunta.value.trim();
-
-      if (!endpoint || !modelo || !pergunta) {
-        alert("Preencha o Endpoint, o modelo e a sua pergunta.");
+      listaServers.innerHTML = "";
+      if (!filtrados.length) {
+        listaServers.innerHTML = `<div class="bubble info">Nenhum servidor encontrado para esse filtro.</div>`;
         return;
       }
 
-      addMsg(pergunta, "user");
-      historico.push({ role: "user", content: pergunta });
-      inputPergunta.value = "";
-      btnEnviar.disabled = true;
-      btnEnviar.textContent = "Pensando...";
+      filtrados.slice(0, 100).forEach(s => {
+        const card = document.createElement("div");
+        card.className = "server";
+        card.innerHTML = `
+          <div class="server-top">
+            <span class="server-name">${esc(s.hn || "Servidor sem nome")}</span>
+            <span class="players-pill">${esc(s.pc ?? 0)} / ${esc(s.pm ?? 0)}</span>
+          </div>
+          <div class="server-meta">
+            <span>IP: ${esc(s.ip)} • Modo: ${esc(s.gm || "-")} • Idioma: ${esc(s.la || "-")}</span>
+            <button class="copy-btn" type="button">Copiar IP</button>
+          </div>
+        `;
+        const copyBtn = card.querySelector(".copy-btn");
+        copyBtn.addEventListener("click", () => copiarIP(s.ip, copyBtn));
+        listaServers.appendChild(card);
+      });
+    }
 
-      const headers = { "Content-Type": "application/json" };
-      if (apiKey) {
-        headers["Authorization"] = `Bearer ${apiKey}`;
-      }
+    async function buscarServidores() {
+      btnAtualizar.disabled = true;
+      btnAtualizar.textContent = "Atualizando...";
+      listaServers.innerHTML = `<div class="bubble info">Consultando servidores online em api.open.mp...</div>`;
 
       try {
-        const res = await fetch(endpoint, {
+        const r = await fetch("https://api.open.mp/servers");
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const dados = await r.json();
+        servidoresCache = Array.isArray(dados)
+          ? dados.sort((a, b) => (Number(b.pc) || 0) - (Number(a.pc) || 0))
+          : [];
+        pintarServidores();
+      } catch (err) {
+        listaServers.innerHTML = `<div class="bubble error">Falha ao carregar servidores (${esc(err.message)}). Toque em Atualizar para tentar de novo.</div>`;
+      } finally {
+        btnAtualizar.disabled = false;
+        btnAtualizar.textContent = "Atualizar";
+      }
+    }
+
+    filtroInput.addEventListener("input", pintarServidores);
+    btnAtualizar.addEventListener("click", buscarServidores);
+    buscarServidores();
+
+    // === IA SA-MP (via Cloudflare Worker) ===
+    const chatEl = document.getElementById("chat");
+    const msgInput = document.getElementById("msgInput");
+    const btnEnviar = document.getElementById("btnEnviar");
+    const btnLimpar = document.getElementById("btnLimpar");
+
+    const systemPrompt = {
+      role: "system",
+      content: "Você é um assistente especialista em SA-MP (San Andreas Multiplayer) e open.mp. Responda em português de forma clara, direta e prática sobre Pawno, scripts, comandos, gamemodes, erros do cliente e servidores."
+    };
+
+    let mensagens = [systemPrompt];
+
+    function addBubble(texto, classe) {
+      const div = document.createElement("div");
+      div.className = `bubble ${classe}`;
+      div.textContent = texto;
+      chatEl.appendChild(div);
+      chatEl.scrollTop = chatEl.scrollHeight;
+      return div;
+    }
+
+    async function enviarMensagem() {
+      const texto = msgInput.value.trim();
+      if (!texto || btnEnviar.disabled) return;
+
+      addBubble(texto, "user");
+      mensagens.push({ role: "user", content: texto });
+      msgInput.value = "";
+
+      btnEnviar.disabled = true;
+      btnEnviar.textContent = "Pensando...";
+      const statusBubble = addBubble("Conectando com a IA...", "info");
+
+      try {
+        const res = await fetch(WORKER_URL, {
           method: "POST",
-          headers,
-          body: JSON.stringify({
-            model: modelo,
-            messages: historico
-          })
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: mensagens })
         });
 
-        const dados = await res.json();
-
-        if (!res.ok) {
-          addMsg("Erro da API: " + JSON.stringify(dados, null, 2), "ia");
+        const raw = await res.text();
+        let dados;
+        try {
+          dados = JSON.parse(raw);
+        } catch {
+          statusBubble.remove();
+          addBubble("Resposta inesperada do Worker: " + raw.slice(0, 200), "error");
           return;
         }
 
-        const respostaIA = dados.choices[0].message.content;
-        historico.push({ role: "assistant", content: respostaIA });
-        addMsg(respostaIA, "ia");
-      } catch (erro) {
-        addMsg("Erro de conexão ou CORS: " + erro.message, "ia");
+        statusBubble.remove();
+
+        if (!res.ok) {
+          addBubble("Erro da API (" + res.status + "): " + JSON.stringify(dados), "error");
+          return;
+        }
+
+        const resposta = dados?.choices?.[0]?.message?.content;
+        if (!resposta) {
+          addBubble("A API respondeu sem texto: " + JSON.stringify(dados), "error");
+          return;
+        }
+
+        mensagens.push({ role: "assistant", content: resposta });
+        addBubble(resposta, "ai");
+      } catch (err) {
+        statusBubble.remove();
+        addBubble(
+          "Falha ao conectar com o Worker (" + err.message + "). Confira se o link " + WORKER_URL + " abre 'Worker online!' no navegador e se o CORS está liberado.",
+          "error"
+        );
       } finally {
         btnEnviar.disabled = false;
-        btnEnviar.textContent = "Enviar para a IA";
+        btnEnviar.textContent = "Enviar pergunta";
       }
+    }
+
+    btnEnviar.addEventListener("click", enviarMensagem);
+    msgInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        enviarMensagem();
+      }
+    });
+
+    btnLimpar.addEventListener("click", () => {
+      mensagens = [systemPrompt];
+      chatEl.innerHTML = `<div class="bubble info">Conversa limpa! Mande sua próxima pergunta sobre SA-MP.</div>`;
     });
   </script>
 </body>
