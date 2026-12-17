@@ -447,6 +447,19 @@
           return;
         }
 
+        const reply =
+  data?.reply ||
+  data?.response ||
+  data?.message ||
+  data?.choices?.[0]?.message?.content ||
+  data?.error;
+
+if (!reply) {
+  loadingDiv.className = "msg error";
+  loadingDiv.textContent = "Resposta sem texto: " + JSON.stringify(data);
+  chatHistory.pop();
+  return;
+}
         const reply = data?.choices?.[0]?.message?.content;
         if (!reply) {
           loadingDiv.className = "msg error";
